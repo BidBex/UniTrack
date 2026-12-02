@@ -13,15 +13,15 @@ interface AddEditClassModalProps {
 }
 
 const COLOR_PRESETS = [
-  '#4f46e5', // Indigo
-  '#2563eb', // Blue
-  '#059669', // Emerald
-  '#0d9488', // Teal
-  '#d97706', // Amber
-  '#ea580c', // Orange
-  '#e11d48', // Rose
-  '#7c3aed', // Purple
-  '#475569', // Slate
+  '#3b4a6b', // Indigo
+  '#2f5d7c', // Blue
+  '#4a6b3a', // Emerald
+  '#3f7a74', // Teal
+  '#b07d2b', // Amber
+  '#a8641f', // Orange
+  '#8c2f2f', // Rose
+  '#6b3f5a', // Purple
+  '#5a4d3f', // Slate
 ];
 
 export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
@@ -45,7 +45,7 @@ export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
   const [recurrence, setRecurrence] = useState<WeekRecurrence>(
     initialClass?.recurrence || 'all'
   );
-  const [color, setColor] = useState(initialClass?.color || '#4f46e5');
+  const [color, setColor] = useState(initialClass?.color || '#3b4a6b');
   const [notes, setNotes] = useState(initialClass?.notes || '');
   const [error, setError] = useState<string | null>(null);
 

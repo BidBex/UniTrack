@@ -42,7 +42,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Prof. Elena Vancea',
     room: 'Amphitheater 2, Tech Complex',
     recurrence: 'all',
-    color: '#4f46e5',
+    color: '#3b4a6b',
     notes: 'Bring notes on process scheduling & mutex locks',
   },
   {
@@ -56,7 +56,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Eng. Dan Radu',
     room: 'Linux Lab 301',
     recurrence: 'odd',
-    color: '#059669',
+    color: '#4a6b3a',
     notes: 'Kernel compilation and POSIX threads in C',
   },
   {
@@ -70,7 +70,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Dr. Victor Ionescu',
     room: 'Seminar Room 104',
     recurrence: 'even',
-    color: '#d97706',
+    color: '#b07d2b',
     notes: 'Memory hierarchy and cache coherence analysis',
   },
   {
@@ -84,7 +84,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Prof. Marcus Thorne',
     room: 'Auditorium Maximum',
     recurrence: 'all',
-    color: '#2563eb',
+    color: '#2f5d7c',
     notes: 'AVL Trees, Red-Black Trees, and Hash tables',
   },
   {
@@ -98,7 +98,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Asst. Ana Popa',
     room: 'Software Lab 102',
     recurrence: 'all',
-    color: '#0d9488',
+    color: '#3f7a74',
     notes: 'Benchmarking search algorithms against big datasets',
   },
   {
@@ -112,7 +112,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Prof. Sofia Lindqvist',
     room: 'Math Hall C',
     recurrence: 'all',
-    color: '#7c3aed',
+    color: '#6b3f5a',
   },
   {
     id: 'cls-7',
@@ -125,7 +125,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Dr. Emil Barbu',
     room: 'Room 205',
     recurrence: 'odd',
-    color: '#e11d48',
+    color: '#8c2f2f',
     notes: 'Eigenvalues, SVD decomposition exercises',
   },
   {
@@ -152,7 +152,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Eng. Mira Sorin',
     room: 'Robotics & Hardware Lab',
     recurrence: 'even',
-    color: '#ea580c',
+    color: '#a8641f',
     notes: 'A* pathfinding on grid map simulation',
   },
   {
@@ -179,7 +179,7 @@ export const INITIAL_CLASSES: ClassEvent[] = [
     professor: 'Asst. Teodor Stan',
     room: 'DB Lab 4',
     recurrence: 'odd',
-    color: '#059669',
+    color: '#4a6b3a',
     notes: 'Complex joins, indexing, and query plans',
   },
 ];
