@@ -380,7 +380,7 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
                           )}
 
                           {/* Hover Actions: Move Day, Edit & Delete */}
-                          <div className="absolute right-2 top-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                          <div className="absolute right-2 top-2 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition">
                             {/* Accessible Quick Day Switcher Menu */}
                             <div className="relative">
                               <button

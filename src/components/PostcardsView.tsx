@@ -260,7 +260,7 @@ export const PostcardsView: React.FC<PostcardsViewProps> = ({
                       {note.tag ? `#${note.tag}` : 'Note'}
                     </span>
 
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                    <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition">
                       <button
                         onClick={() => onTogglePin(note.id)}
                         className={`p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-xs ${
@@ -344,6 +344,7 @@ export const PostcardsView: React.FC<PostcardsViewProps> = ({
       <AddEditPostcardModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        onDelete={onDeletePostcard}
         onSave={handleSave}
         initialNote={editingNote}
       />

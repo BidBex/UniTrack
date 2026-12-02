@@ -32,7 +32,7 @@ export const AndroidDownloadModal: React.FC<AndroidDownloadModalProps> = ({
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState(false);
   const [repoUrl, setRepoUrl] = useState(
-    'https://github.com/unitrack/unitrack-academic-calendar'
+    'https://github.com/BidBex/UniTrack'
   );
 
   const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://unitrack.app';
@@ -265,7 +265,7 @@ export const AndroidDownloadModal: React.FC<AndroidDownloadModalProps> = ({
                   <h5 className="text-xs font-bold">Automated GitHub Actions Workflow Included</h5>
                   <p className="text-[11px] text-blue-800 dark:text-blue-300 leading-relaxed">
                     The repository includes <code className="font-mono">.github/workflows/build-android-apk.yml</code> which
-                    automatically bundles the web app with Bubblewrap TWA, signs the APK, and publishes it whenever you tag a new release.
+                    automatically wraps the web app with Capacitor, builds an installable APK, and publishes it to GitHub Releases whenever a version tag (v*) is pushed.
                   </p>
                 </div>
               </div>
@@ -273,12 +273,20 @@ export const AndroidDownloadModal: React.FC<AndroidDownloadModalProps> = ({
               {/* Direct Actions */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
-                  onClick={() => handleCopyLink(`${repoUrl}/releases/download/latest/UniTrack.apk`)}
+                  onClick={() => handleCopyLink(`${repoUrl}/releases/latest/download/UniTrack.apk`)}
                   className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   {copiedLink ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
                   <span>{copiedLink ? 'Link Copied!' : 'Copy Direct APK URL'}</span>
                 </button>
+
+                <a
+                  href={`${repoUrl}/releases/latest/download/UniTrack.apk`}
+                  className="flex items-center gap-2 rounded-xl btn-theme-primary px-5 py-2.5 text-xs font-bold text-white shadow-md transition"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Download APK</span>
+                </a>
 
                 <a
                   href={`${repoUrl}/releases`}

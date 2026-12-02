@@ -226,7 +226,12 @@ export default function App() {
               selectedDayFilter={selectedDayFilter}
               searchQuery={searchQuery}
               onEditClass={handleEditClass}
-              onDeleteClass={deleteClass}
+              onDeleteClass={(id) => {
+                const cls = Object.values(timetableByDay).flat().find((c) => c.id === id);
+                if (window.confirm(`Delete "${cls?.title ?? 'this class'}" from your schedule?`)) {
+                  deleteClass(id);
+                }
+              }}
               onAddClassForDay={handleOpenAddClass}
               onMoveClass={moveClass}
             />
@@ -289,6 +294,7 @@ export default function App() {
         onClose={() => setIsAddClassModalOpen(false)}
         onSave={handleSaveClass}
         initialClass={editingClass}
+        onDelete={deleteClass}
         defaultDay={defaultDayForAdd}
       />
 

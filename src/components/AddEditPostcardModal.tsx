@@ -7,6 +7,7 @@ interface AddEditPostcardModalProps {
   onClose: () => void;
   onSave: (note: Omit<PostcardNote, 'id' | 'createdAt'>, id?: string) => void;
   initialNote?: PostcardNote | null;
+  onDelete?: (id: string) => void;
 }
 
 const POSTCARD_COLORS: { id: PostcardColor; label: string; bg: string; border: string }[] = [
@@ -23,6 +24,7 @@ export const AddEditPostcardModal: React.FC<AddEditPostcardModalProps> = ({
   onClose,
   onSave,
   initialNote,
+  onDelete,
 }) => {
   if (!isOpen) return null;
 
@@ -234,6 +236,20 @@ export const AddEditPostcardModal: React.FC<AddEditPostcardModalProps> = ({
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            {initialNote && onDelete && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(`Delete note "${initialNote.title}"?`)) {
+                    onDelete(initialNote.id);
+                    onClose();
+                  }
+                }}
+                className="mr-auto rounded-xl border border-red-200 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/50"
+              >
+                Delete
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
