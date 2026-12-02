@@ -21,6 +21,8 @@ import {
 import {
   DAYS_OF_WEEK,
   calculateSemesterTimeline,
+  countVacationPausedDays,
+  normalizeDate,
 } from '../domain/calendarLogic.ts';
 
 interface TimetableHeaderProps {
@@ -75,6 +77,31 @@ export const TimetableHeader: React.FC<TimetableHeaderProps> = ({
     () => calculateSemesterTimeline(semester, currentDate || new Date()),
     [semester, currentDate]
   );
+
+  // Week-based progress: current week's progression relative to total weeks.
+  const weekProgress = useMemo(() => {
+    const today = normalizeDate(currentDate || new Date());
+    const start = normalizeDate(semester.startDate);
+    const oneDayMs = 24 * 60 * 60 * 1000;
+    const diffDays = Math.floor((today.getTime() - start.getTime()) / oneDayMs);
+
+    if (currentWeekInfo.isBeforeSemester || diffDays < 0) {
+      return { percent: 0, completedWeeks: 0, fractionInWeek: 0 };
+    }
+    if (currentWeekInfo.isAfterSemester) {
+      return { percent: 100, completedWeeks: totalWeeks, fractionInWeek: 0 };
+    }
+
+    const paused = countVacationPausedDays(start, today, semester.vacations || []);
+    const effectiveDays = Math.max(0, diffDays - paused);
+    const fractionInWeek = ((effectiveDays % 7) + 1) / 7;
+    const completedWeeks = Math.min(totalWeeks, currentWeekInfo.weekNumber - 1);
+    const percent = Math.min(
+      100,
+      Math.round(((completedWeeks + fractionInWeek) / totalWeeks) * 1000) / 10
+    );
+    return { percent, completedWeeks, fractionInWeek };
+  }, [semester, currentDate, currentWeekInfo, totalWeeks]);
 
   return (
     <div className="space-y-4">
@@ -235,6 +262,44 @@ export const TimetableHeader: React.FC<TimetableHeaderProps> = ({
               ))}
             </div>
           )}
+        </div>
+
+        {/* Week-by-week progress: one segment per academic week */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+            <span>
+              Week {currentWeekInfo.weekNumber} of {totalWeeks}
+            </span>
+            <span className="text-theme">{weekProgress.percent}% of weeks elapsed</span>
+          </div>
+          <div
+            className="flex gap-0.5"
+            role="progressbar"
+            aria-label="Semester progress by week"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={weekProgress.percent}
+          >
+            {weeksList.map((week) => {
+              const isDone = week <= weekProgress.completedWeeks;
+              const isCurrentSeg =
+                week === weekProgress.completedWeeks + 1 && !currentWeekInfo.isAfterSemester && !currentWeekInfo.isBeforeSemester;
+              return (
+                <div
+                  key={week}
+                  title={`Week ${week}`}
+                  className="relative h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                >
+                  {(isDone || isCurrentSeg) && (
+                    <div
+                      className="h-full rounded-full btn-theme-primary transition-all duration-700"
+                      style={{ width: isDone ? '100%' : `${weekProgress.fractionInWeek * 100}%` }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Date Labels Footer */}

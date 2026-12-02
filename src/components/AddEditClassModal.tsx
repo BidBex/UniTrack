@@ -9,18 +9,19 @@ interface AddEditClassModalProps {
   onSave: (cls: Omit<ClassEvent, 'id'>, id?: string) => void;
   initialClass?: ClassEvent | null;
   defaultDay?: DayOfWeek;
+  onDelete?: (id: string) => void;
 }
 
 const COLOR_PRESETS = [
-  '#4f46e5', // Indigo
-  '#2563eb', // Blue
-  '#059669', // Emerald
-  '#0d9488', // Teal
-  '#d97706', // Amber
-  '#ea580c', // Orange
-  '#e11d48', // Rose
-  '#7c3aed', // Purple
-  '#475569', // Slate
+  '#3b4a6b', // Indigo
+  '#2f5d7c', // Blue
+  '#4a6b3a', // Emerald
+  '#3f7a74', // Teal
+  '#b07d2b', // Amber
+  '#a8641f', // Orange
+  '#8c2f2f', // Rose
+  '#6b3f5a', // Purple
+  '#5a4d3f', // Slate
 ];
 
 export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
@@ -29,6 +30,7 @@ export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
   onSave,
   initialClass,
   defaultDay = 'Monday',
+  onDelete,
 }) => {
   if (!isOpen) return null;
 
@@ -43,7 +45,7 @@ export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
   const [recurrence, setRecurrence] = useState<WeekRecurrence>(
     initialClass?.recurrence || 'all'
   );
-  const [color, setColor] = useState(initialClass?.color || '#4f46e5');
+  const [color, setColor] = useState(initialClass?.color || '#3b4a6b');
   const [notes, setNotes] = useState(initialClass?.notes || '');
   const [error, setError] = useState<string | null>(null);
 
@@ -292,6 +294,20 @@ export const AddEditClassModal: React.FC<AddEditClassModalProps> = ({
 
           {/* Form Actions */}
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            {initialClass && onDelete && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(`Delete "${initialClass.title}" from your schedule?`)) {
+                    onDelete(initialClass.id);
+                    onClose();
+                  }
+                }}
+                className="mr-auto rounded-xl border border-red-200 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/50"
+              >
+                Delete
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}

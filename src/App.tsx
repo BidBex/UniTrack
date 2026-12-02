@@ -92,18 +92,18 @@ export default function App() {
     document.documentElement.setAttribute('data-theme-accent', accent);
 
     const themeColors: Record<string, string> = {
-      indigo: '#4f46e5',
-      blue: '#2563eb',
-      emerald: '#059669',
-      purple: '#7c3aed',
-      rose: '#e11d48',
-      amber: '#d97706',
-      cyan: '#0891b2',
+      indigo: '#3b4a6b',
+      blue: '#2f5d7c',
+      emerald: '#4a6b3a',
+      purple: '#6b3f5a',
+      rose: '#8c2f2f',
+      amber: '#b07d2b',
+      cyan: '#3f7a74',
     };
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', themeColors[accent] || '#4f46e5');
+      metaTheme.setAttribute('content', themeColors[accent] || '#3b4a6b');
     }
   }, [theme?.accent]);
 
@@ -226,7 +226,12 @@ export default function App() {
               selectedDayFilter={selectedDayFilter}
               searchQuery={searchQuery}
               onEditClass={handleEditClass}
-              onDeleteClass={deleteClass}
+              onDeleteClass={(id) => {
+                const cls = Object.values(timetableByDay).flat().find((c) => c.id === id);
+                if (window.confirm(`Delete "${cls?.title ?? 'this class'}" from your schedule?`)) {
+                  deleteClass(id);
+                }
+              }}
               onAddClassForDay={handleOpenAddClass}
               onMoveClass={moveClass}
             />
@@ -289,6 +294,7 @@ export default function App() {
         onClose={() => setIsAddClassModalOpen(false)}
         onSave={handleSaveClass}
         initialClass={editingClass}
+        onDelete={deleteClass}
         defaultDay={defaultDayForAdd}
       />
 
